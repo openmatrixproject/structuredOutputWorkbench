@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createSpeaker, readGuide, speechParts } from "../js/ui/listening.js";
+
+test("the opening page offers both guides before connection, in short spoken passages", async () => {
+    const root = new URL("../", import.meta.url);
+    const html = await readFile(new URL("index.html", root), "utf8");
+    for (const name of ["installation-guide", "project-purpose"]) {
+        const path = "./docs/reference/" + name + ".md";
+        assert.ok(html.split('id="connection-form"')[0].includes(path));
+        const guide = readGuide(await readFile(new URL(path, root), "utf8"));
+        assert.ok(guide.length > 1);
+        for (const passage of guide) {
+            const lines = speechParts(passage);
+            assert.ok(lines.every(line => line.length <= 190));
+            assert.ok(lines.join(" ").includes(passage.text.replace(/\s+/g, " ")));
+            assert.ok(!lines.join(" ").includes("#"));
+        }
+    }
+});
+
+test("a cancelled sentence cannot advance a new guide or report an error", () => {
+    const queue = [];
+    const synth = { speak: line => queue.push(line), cancel: () => queue.at(-1).onend() };
+    const voice = { lang: "en-GB" };
+    const speaker = createSpeaker(synth, class { constructor(text) { this.text = text; } });
+    const part = { title: "Test", text: "One sentence. ".repeat(22) };
+    let finished = 0;
+    speaker.play(part, voice, assert.fail, assert.fail);
+    speaker.play(part, voice, () => finished++, assert.fail);
+    queue[0].onerror();
+    queue[0].onend();
+    assert.equal(queue.length, 2);
+    for (let i = 1; i < queue.length; i++) {
+        assert.equal(queue[i].voice, voice);
+        queue[i].onend();
+    }
+    assert.ok(queue.length > 2);
+    assert.equal(finished, 1);
+});
+
+test("speech failure leaves the player able to restart", () => {
+    let failed = 0;
+    const speaker = createSpeaker({ speak: line => line.onerror() }, class {});
+    for (let i = 0; i < 2; i++) {
+        speaker.play({ title: "Listen", text: "Welcome." }, { lang: "en" }, assert.fail, () => failed++);
+    }
+    assert.equal(failed, 2);
+});

@@ -1,0 +1,63 @@
+// The guides use one document title, a question or instruction per H2,
+// and plain paragraphs. Only this small Markdown subset is narrated.
+export function readGuide(markdown) {
+    const sections = markdown.replaceAll("\r", "").split(/^## +/m).slice(1);
+    if (!sections.length) throw new Error("No guide passages");
+    return sections.map(section => {
+        const [title, ...body] = section.trim().split("\n");
+        const text = body.join("\n").trim().replace(/\n+/g, "\n");
+        if (!text) throw new Error("Empty passage");
+        return { title, text };
+    });
+}
+
+// An audible passage can span several short browser utterances.
+export function speechParts({ title, text }) {
+    const heading = /[.?!]$/.test(title) ? title : title + ".";
+    const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
+    const parts = [];
+    for (const { segment } of sentences.segment(heading + " " + text)) {
+        const sentence = segment.trim();
+        if (!sentence) continue;
+        const last = parts.at(-1);
+        if (last && last.length + sentence.length < 190) parts[parts.length - 1] += " " + sentence;
+        else parts.push(sentence);
+    }
+    return parts;
+}
+
+export function createSpeaker(synth, Utterance) {
+    let current;
+    function stop() {
+        if (!current) return;
+        current = null; // Discard late end/error events, including synchronous cancellation.
+        synth.cancel();
+        if (synth.paused) synth.resume();
+    }
+    function play(passage, voice, done, failed) {
+        stop();
+        const parts = speechParts(passage);
+        function next() {
+            if (!parts.length) {
+                current = null;
+                done();
+                return;
+            }
+            const line = new Utterance(parts.shift());
+            current = line;
+            line.voice = voice;
+            line.lang = voice.lang;
+            line.rate = 0.95;
+            line.onend = () => { if (line === current) next(); };
+            line.onerror = () => {
+                if (line !== current) return;
+                current = null;
+                failed();
+            };
+            try { synth.speak(line); }
+            catch { line.onerror(); }
+        }
+        next();
+    }
+    return { play, stop, pause: () => synth.pause(), resume: () => synth.resume() };
+}
