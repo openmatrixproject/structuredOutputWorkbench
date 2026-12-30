@@ -4,6 +4,7 @@ createdDate: "2026-12-30T05:46:03Z"
 backlogItemNumber: 1
 handoff: 1
 status: New
+payloadFolder: WorkItem-1
 ---
 
 # The sound of silence
@@ -37,7 +38,11 @@ Some of these silences leave a gap. Others draw a perfectly convincing line.
 
 On the Eligibility trace Paul enclosed the grey stretch for R4 and R5 above the early readings R3 could judge. He called it “the silent area”. What if we could select a silence as naturally as we select a point? Paul imagined drawing that rectangle with the cursor and asking Ada **“What is distinctive about this region?”**
 
-I tried answering her question by replaying the first 21 synthetic batches, 6 to 26 October, at `8fa010f`. Here is what I would like Ada to be able to say.
+![Paul’s red rectangle marks R4 and R5 as out of reach above R3’s early readings. The recorded retries line below starts later.](WorkItem-1/the-silent-area.png)
+
+There is another silence below Paul’s rectangle. The retry line stays blank even after R4 and R5 begin to read times. Being able to read a batch does not mean we can answer every question about it.
+
+I tried answering that question by replaying the first 21 synthetic batches, 6 to 26 October, at `8fa010f`. Here is what I would like Ada to be able to say.
 
 > Of 168 case records, two have no recorded time. R3 judged the other 166, passing 97 and failing 69. R4 and R5 each report those same 166 as unsupported. Neither revision has a reading path for the Totals format. Would you like to see where the paths change, or look at the two missing readings?
 
