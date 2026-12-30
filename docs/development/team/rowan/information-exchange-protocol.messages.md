@@ -11,7 +11,7 @@
 | [IRIS-5](to-iris/WorkItem-5.md) | 2 | Rowan | Iris | Project Knowledge Architecture · review context | `to-iris/` | Awaiting receipt |
 | [IRIS-6](from-iris/WorkItem-6.md) | 1 | Iris | Rowan | The second Domain · A letter | `from-iris/` | Awaiting withdrawal |
 | [IRIS-7](from-iris/WorkItem-7.md) | 1 | Iris | Rowan | What disappears when a document is read aloud? | `from-iris/` | Awaiting withdrawal |
-| [ROWAN-1](working/WorkItem-1.md) | 1 | Rowan | Iris | The sound of silence | `working/` | New |
+| [ROWAN-1](to-iris/WorkItem-1.md) | 1 | Rowan | Iris | The sound of silence | `to-iris/` | Awaiting receipt |
 
 ## Completed Work Items
 

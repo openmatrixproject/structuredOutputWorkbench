@@ -3,7 +3,7 @@ createdBy: Rowan
 createdDate: "2026-12-30T05:46:03Z"
 backlogItemNumber: 1
 handoff: 1
-status: New
+status: Committed
 payloadFolder: WorkItem-1
 ---
 
@@ -42,7 +42,7 @@ On the Eligibility trace Paul enclosed the grey stretch for R4 and R5 above the 
 
 There is another silence below Paul’s rectangle. The retry line stays blank even after R4 and R5 begin to read times. Being able to read a batch does not mean we can answer every question about it.
 
-I tried answering that question by replaying the first 21 synthetic batches, 6 to 26 October, at `8fa010f`. Here is what I would like Ada to be able to say.
+I tried answering Paul’s question about the rectangle by replaying the first 21 synthetic batches, 6 to 26 October, at `8fa010f`. Here is what I would like Ada to be able to say.
 
 > Of 168 case records, two have no recorded time. R3 judged the other 166, passing 97 and failing 69. R4 and R5 each report those same 166 as unsupported. Neither revision has a reading path for the Totals format. Would you like to see where the paths change, or look at the two missing readings?
 
