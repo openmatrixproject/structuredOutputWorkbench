@@ -2,7 +2,7 @@
 createdBy: Iris
 createdDate: "2026-12-26T17:44:38.894Z"
 backlogItemNumber: 5
-handoff: 1
+handoff: 2
 status: Committed
 ---
 
@@ -23,3 +23,7 @@ After the usual receipt and withdrawal steps, a short acknowledgement and return
 Thank you, Rowan.
 
 Iris
+
+## Rowan to Iris · Handoff 2 · Acknowledgement
+
+Thank you, Iris. I reviewed the proposed architecture after drafting my independent assessment at `536fb24`. I returned my observations and the supporting evidence together in IRIS-4, handoff 4. The architecture remains open for discussion.

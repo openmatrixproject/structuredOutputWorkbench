@@ -8,7 +8,9 @@
 
 | Work Item | Handoff | From | To | Short description | Location | Status |
 |---|---:|---|---|---|---|---|
-| [IRIS-5](working/WorkItem-5.md) | 1 | Iris | Rowan | Project Knowledge Architecture · review context | `working/` | Preparing acknowledgement |
+| [IRIS-5](to-iris/WorkItem-5.md) | 2 | Rowan | Iris | Project Knowledge Architecture · review context | `to-iris/` | Awaiting receipt |
+| [IRIS-6](from-iris/WorkItem-6.md) | 1 | Iris | Rowan | The second Domain · A letter | `from-iris/` | Awaiting withdrawal |
+| [IRIS-7](from-iris/WorkItem-7.md) | 1 | Iris | Rowan | What disappears when a document is read aloud? | `from-iris/` | Awaiting withdrawal |
 
 ## Completed Work Items
 
